@@ -1,0 +1,95 @@
+<div class="container mt-4 py-5 " *ngIf="artisan">
+
+  <!-- Carte avec les détails de l'artisan -->
+  <div class="border rounded p-4 shadow-sm bg-white">
+
+    <!-- Nom de l'artisan -->
+    <div class="d-flex justify-content-center">
+      <h2 class="text-primary">{{ artisan.name }}</h2>
+    </div>
+    
+     <!-- Spécialité -->
+    <p><strong>Spécialité :</strong> {{ artisan.specialty }}</p>
+
+    <!-- Note affichée avec étoiles pleines, demi, et vides -->
+    <p><strong>Note :</strong>
+    <ng-container *ngFor="let star of fullStars">
+      <i class="bi bi-star-fill text-warning"></i>
+    </ng-container>
+    <ng-container *ngIf="halfStar">
+      <i class="bi bi-star-half text-warning"></i>
+    </ng-container>
+    <ng-container *ngFor="let star of emptyStars">
+      <i class="bi bi-star"></i>
+    </ng-container>
+    / 5
+    </p>
+
+    <!-- Ville et description -->
+    <p><strong>Ville :</strong> {{ artisan.location }}</p>
+    <p><strong>À propos :</strong> {{ artisan.about }}</p>
+    <a *ngIf="artisan.website" [href]="artisan.website" target="_blank">Voir le site web</a>
+    <br />
+
+    <!-- Lien vers le site web de l'artisan (si disponible) -->
+    <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#contactModal">
+      Contacter cet artisan
+    </button>
+    <br>
+
+    <!-- Bouton retour à l'accueil -->
+    <a routerLink="/" class="btn btn-secondary mt-3">Retour à l'accueil</a>
+
+    <!-- Message d'erreur si l'artisan est introuvable (ne s'affiche pas dans ce bloc car *ngIf="artisan") -->
+    <div *ngIf="!artisan">
+    <p class="text-danger ">Artisan non trouvé</p>
+  </div>
+</div>
+
+<!-- Modale Bootstrap pour le formulaire de contact -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- En-tête de la modale -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="contactModalLabel">Contacter {{ artisan.name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <!-- Corps de la modale avec le formulaire -->
+      <div class="modal-body">
+        <form (ngSubmit)="sendMessage()" #contactForm="ngForm">
+
+          <!-- Champ Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Votre Email</label>
+            <input type="email" id="email" name="email" class="form-control" [(ngModel)]="contact.email" required>
+          </div>
+
+          <!-- Champ Nom -->
+          <div class="mb-3">
+            <label for="name" class="form-label">Votre Nom</label>
+            <input type="text" id="name" name="name" class="form-control" [(ngModel)]="contact.name" required>
+          </div>
+
+          <!-- Champ Objet -->
+          <div class="mb-3">
+            <label for="subject" class="form-label">Objet du message</label>
+            <input type="text" id="subject" name="subject" class="form-control" [(ngModel)]="contact.subject" required>
+          </div>
+
+          <!-- Champ Message -->
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-control" [(ngModel)]="contact.message" rows="4" required></textarea>
+          </div>
+
+          <!-- Bouton envoyer désactivé tant que le formulaire n'est pas valide -->
+          <button type="submit" class="btn btn-success" [disabled]="!contactForm.form.valid">
+            Envoyer
+          </button>
+        </form>
+      </div>
+
+

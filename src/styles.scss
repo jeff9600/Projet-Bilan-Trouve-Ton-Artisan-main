@@ -1,0 +1,157 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap';
+@font-face {
+  font-family: 'Graphik';
+  src: url('/assets/fonts/Graphik-Regular.woff2') format('woff2'),
+       url('/assets/fonts/Graphik-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+body {
+
+  background-color: #00497c;
+  font-family: 'Graphik', sans-serif;
+}
+
+nav{
+background-color: #f1f8fc;
+}
+#footer{
+    background-color: #0074c7;
+}
+
+h2{
+    max-width: 600px;
+  padding: 1rem;
+  text-align: center;
+  color: white;
+  border: 1px solid white;
+}
+
+.accordion-item {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.accordion-button {
+  width: 100%;
+  font-weight: bold;
+  font-size: 1.3rem;
+  padding: 1rem 1.5rem;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+.accordion-body {
+  font-size: 1.1rem;
+  padding: 2rem;
+  background-color: #fff;
+}
+
+.accordion{
+    width: 100%;
+}
+.accordion-header{
+  width: 100%;
+}
+
+#flush-headingThree{
+  width: 100%;
+}
+
+#monthWorker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 1rem;
+}
+
+.footer {
+  background-color: #f8f9fa;
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid #dee2e6;
+}
+
+#cards{
+  padding-bottom: 200px;
+  padding-top: 200px;
+}
+
+#monthWorker {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+}
+
+.page-not-found {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+.error-box {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.error-box h1 {
+  font-size: 6rem;
+  color: #cd2c2e;
+  margin: 0;
+}
+
+.error-box p {
+  font-size: 1.2rem;
+  margin: 20px 0;
+}
+
+.btn-return {
+  display: inline-block;
+  background-color: #3498db;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-return:hover {
+  background-color: #2980b9;
+}
+
+h4 {
+  color: #82b864;
+}

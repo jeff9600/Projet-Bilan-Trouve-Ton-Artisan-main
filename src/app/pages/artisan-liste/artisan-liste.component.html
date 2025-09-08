@@ -1,0 +1,34 @@
+<div class="container mt-4 pb-5 mb-5"> <!-- Conteneur principal avec marges -->
+  <div class="row">
+    <div *ngIf="filteredArtisans.length > 0; else noData" class="d-flex flex-wrap justify-content-center gap-4">  <!-- Si des artisans filtrés existent -->
+      <div *ngFor="let artisan of filteredArtisans" class="card" style="width: 18rem;">  <!-- Boucle sur chaque artisan filtré -->
+
+        <!-- Image en haut de la carte liée à la catégorie -->
+        <img
+          class="card-img-top img-fluid fixed-img"
+          [src]="getImageUrl(artisan.category)"
+          [alt]="artisan.name"
+        />
+
+        <!-- Corps de la carte avec les informations -->
+        <div class="card-body">
+          <h5 class="card-title">{{ artisan.name }}</h5>
+          <p class="card-text">
+            <strong>Spécialité :</strong> {{ artisan.specialty }}<br />
+            <strong>Ville :</strong> {{ artisan.location }}<br />
+            <strong>Note :</strong> {{ artisan.note }} / 5
+          </p>
+
+          <!-- Lien vers la page de détail de l’artisan -->
+          <a [routerLink]="['/artisan', artisan.id]" class="btn btn-primary">Voir détail</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Affiché si aucun artisan ne correspond -->
+    <ng-template #noData>
+      <p class="text-center">Aucun artisan trouvé.</p>
+    </ng-template>
+    
+  </div>
+</div>
